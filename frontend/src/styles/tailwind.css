@@ -1,0 +1,110 @@
+/* Tailwind CSS 4 - the only stylesheet of the frontend. The UI is styled with utility classes in the JSX
+   (className="flex items-center gap-3 ..."); this file holds what classes cannot say:
+   the reset, and the keyframes of the animations (used as animate-* utilities).
+
+   Only "theme" and "utilities" are imported, not Tailwind's "preflight" reset, so every page keeps the look it has.
+   To also get the reset, replace the two imports below with:  @import "tailwindcss";  and check every page afterwards. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+/* the Topology page (React Flow): its stylesheet sits in the components layer, below the utilities, so the Tailwind classes on the boxes override it */
+@import "@xyflow/react/dist/style.css" layer(components);
+
+/* colour tokens: the default theme, used until the chosen theme is applied (utils/themes.js sets these on <html>; test/themes.test.js keeps them equal) */
+:root {
+    --c-bg: #f4f6fa;
+    --c-surface: #ffffff;
+    --c-surface-2: #f1f5f9;
+    --c-tint: #eaf3fe;
+    --c-border: #e2e8f0;
+    --c-border-strong: #cbd5e1;
+    --c-text: #1f2937;
+    --c-text-2: #475569;
+    --c-muted: #64748b;
+    --c-accent: #1e3a8a;
+    --c-accent-hover: #0f2a5c;
+    --c-accent2: #2b7bb9;
+    --c-on-accent: #ffffff;
+    --c-header: #34495e;
+    --c-header-line: #2c3e50;
+    --c-on-header: #ffffff;
+    --c-danger: #b91c1c;
+    --c-success: #1f6b2b;
+    --c-warning: #b53a0b;
+    --c-map-filter: none;
+}
+
+/* the reset the pages were written for; in the base layer so m-* / p-* utilities override it */
+@layer base {
+    /* phones turn the text bigger when they are rotated; the layout is made for the size it says */
+    html {
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+        -webkit-tap-highlight-color: transparent;
+    }
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    /* fields without their own colours follow the theme */
+    input, select, textarea {
+        color: var(--c-text);
+        background-color: var(--c-surface);
+    }
+    /* long words (EUIs, ids, URLs) wrap inside their box instead of pushing the page wider */
+    h1, h2, h3, h4, p, label, code, td, th {
+        overflow-wrap: break-word;
+    }
+    /* touch screens: tapping a button never selects its text or waits for a double-tap zoom */
+    button, [role="tab"], select {
+        touch-action: manipulation;
+    }
+    ::placeholder {
+        color: var(--c-muted);
+        opacity: 1;
+    }
+}
+
+/* animations: animate-<name> in the JSX. The duration of animate-toast-progress is set per toast (style animationDuration). */
+@theme {
+    --animate-toast-in: toast-in 0.25s ease-out;
+    --animate-toast-progress: toast-progress 1s linear forwards;
+    --animate-modal-fade: modal-fade 0.18s ease-out;
+    --animate-modal-pop: modal-pop 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+    --animate-login-spin: login-spin 0.7s linear infinite;
+    --animate-la-flow: la-flow 1.6s linear infinite;
+    --animate-la-wave: la-wave 2.4s ease-in-out infinite;
+    --animate-sidebar-tip-in: sidebar-tip-in 0.14s ease-out;
+
+    @keyframes toast-in {
+        from { opacity: 0; transform: translateX(24px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes toast-progress {
+        from { width: 100%; }
+        to { width: 0; }
+    }
+    @keyframes modal-fade {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    @keyframes modal-pop {
+        from { opacity: 0; transform: translateY(14px) scale(0.96); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes login-spin {
+        to { transform: rotate(360deg); }
+    }
+    @keyframes la-flow {
+        to { stroke-dashoffset: -24; }
+    }
+    @keyframes la-wave {
+        0%, 100% { opacity: 0.12; }
+        50% { opacity: 1; }
+    }
+    @keyframes sidebar-tip-in {
+        from { opacity: 0; margin-left: -6px; }
+        to { opacity: 1; margin-left: 0; }
+    }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "sensors-backend",
+  "version": "1.0.0",
+  "description": "LoRaWAN sensor dashboard backend (Express + MQTT + WebSocket + PostgreSQL)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "sender": "node scripts/sender.js",
+    "test": "node test/chunkDecoder.test.js && node test/adcCodec.test.js && node test/accelDecoder.test.js && node test/frames.test.js && node test/application.controller.test.js && node test/company.controller.test.js && node test/digitalMeter.controller.test.js && node test/manager.controller.test.js && node test/user.controller.test.js && node test/nodeDisabled.test.js && node test/ids.test.js && node test/deviceRefs.test.js && node test/routes.test.js && node test/gatewayLocation.test.js && node test/geo.test.js && node test/geoRoute.test.js && node test/staticAssets.test.js && node test/ttlCache.test.js && node test/aggregateCache.test.js && node test/chirpstackCache.test.js && node test/security.test.js && node test/auth.test.js && node test/roles.test.js && node test/passwordReset.test.js && node test/preferences.test.js && node test/profile.test.js && node test/backup.test.js && node test/chirpstackSettings.test.js && node test/senderTarget.test.js && node test/settingsLock.test.js && node test/network.test.js && node test/topology.test.js && node test/regressions.test.js && node test/db.test.js && node test/tenantCredentials.test.js && node test/chirpstackSync.test.js && node test/production.test.js",
+    "hash-password": "node scripts/hash-password.js",
+    "import-backup": "node scripts/import-backup.js",
+    "check-db": "node scripts/check-db.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "compression": "^1.8.2",
+    "dotenv": "^18.0.9",
+    "express": "^4.19.2",
+    "mqtt": "^5.16.1",
+    "nodemailer": "^10.6.6",
+    "pg": "^8.13.1",
+    "ws": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
