@@ -18,7 +18,10 @@ router.use("/settings/tenant-credentials", require("./tenantCredentials.routes")
 router.use("/settings", require("./chirpstackSettings.routes"));
 router.use("/tenants", require("./tenant.routes"));
 router.use("/companies", require("./company.routes"));
+<<<<<<< HEAD
 router.use("/digital-meters", require("./digitalMeter.routes"));   // admin only (not in config/rolePermissions.js)
+=======
+>>>>>>> origin/main
 router.use("/managers", require("./manager.routes"));
 router.use("/users", require("./user.routes"));
 router.use("/geo", require("./geo.routes"));

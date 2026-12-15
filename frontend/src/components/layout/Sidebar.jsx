@@ -152,6 +152,7 @@ const SIDEBAR_ICONS = {
             <circle cx="12" cy="12" r="3" />
         </>
     ),
+<<<<<<< HEAD
     meter: (
         <>
             <circle cx="12" cy="12" r="9.5" />
@@ -162,6 +163,8 @@ const SIDEBAR_ICONS = {
             <path d="M16 9.2l.01.01" />
         </>
     ),
+=======
+>>>>>>> origin/main
     left: <path d="m15 18-6-6 6-6" />,
     right: <path d="m9 18 6-6-6-6" />
 };
@@ -217,7 +220,10 @@ export default function Sidebar({ role = 'admin', currentPage, setCurrentPage, i
         { key: 'downlink', label: 'Downlink', icon: 'downlink' },
         { key: 'task', label: 'Task', icon: 'task' },
         { key: 'analysis', label: 'Analysis', icon: 'analysis' },
+<<<<<<< HEAD
         { key: 'digital-meters', label: 'Digital Meters', icon: 'meter' },
+=======
+>>>>>>> origin/main
         { key: 'location', label: 'Location', icon: 'location' },
         { key: 'settings', label: 'Settings', icon: 'settings' }
     ];

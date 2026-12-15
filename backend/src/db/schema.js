@@ -175,6 +175,7 @@ const STATEMENTS = [
      END IF;
    END $$`,
 
+<<<<<<< HEAD
   // Digital Meters page (admin): a meter with a name, a meter ID / serial number, a type, a place and a status.
   // Both the name and the meter ID are unique (ignoring upper / lower case).
   `CREATE TABLE IF NOT EXISTS digital_meters (
@@ -191,6 +192,8 @@ const STATEMENTS = [
   `CREATE UNIQUE INDEX IF NOT EXISTS digital_meters_name_lower_idx ON digital_meters (lower(meter_name))`,
   `CREATE UNIQUE INDEX IF NOT EXISTS digital_meters_meter_id_lower_idx ON digital_meters (lower(meter_id))`,
 
+=======
+>>>>>>> origin/main
   // Managers page: a person (name, e-mail, scrypt password hash) who looks after one company. assign_access = what they may open on the
   // Assign page (all / none); feature_scopes = { feature: [actions] } chosen with the gear icon. Not part of the Database Backup (password hashes).
   `CREATE TABLE IF NOT EXISTS managers (

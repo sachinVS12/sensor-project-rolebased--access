@@ -45,11 +45,19 @@ for (const role of ['manager', 'user']) {
   for (const [m, p] of LIMITED_ROLE_CALLS) { must(role, m, p, true); must(role, m, p + '/', true); must(role, m, p.toUpperCase(), true); }
   must(role, 'GET', '/dashboard', true); must(role, 'GET', '/nodes', true); must(role, 'GET', '/latest', true);
   for (const [m, p] of [['POST', '/nodes'], ['DELETE', '/nodes'], ['GET', '/nodes/0011223344556677'], ['PUT', '/nodes/x'], ['PATCH', '/nodes/x/disabled'], ['GET', '/gateways'], ['POST', '/gateways'],
+<<<<<<< HEAD
     ['GET', '/downlinks'], ['POST', '/downlinks'], ['GET', '/managers'], ['POST', '/managers'], ['GET', '/users'], ['GET', '/companies'], ['GET', '/digital-meters'], ['POST', '/digital-meters'], ['DELETE', '/digital-meters/x'], ['GET', '/tenants'], ['GET', '/settings'],
     ['GET', '/settings/tenant-credentials'], ['GET', '/backup'], ['DELETE', '/profile'], ['POST', '/profile'], ['GET', '/network'], ['GET', '/topology'], ['GET', '/analysis'],
     ['GET', '/applications'], ['GET', '/device-profiles'], ['GET', '/feed-data'], ['GET', '/chirpstack/status'], ['POST', '/dashboard'], ['DELETE', '/preferences'], ['GET', '/'], ['GET', '/nodes/../gateways']]) must(role, m, p, false);
 }
 must('admin', 'DELETE', '/gateways/x', true); must('admin', 'GET', '/digital-meters', true); must('admin', 'GET', '/settings', true);
+=======
+    ['GET', '/downlinks'], ['POST', '/downlinks'], ['GET', '/managers'], ['POST', '/managers'], ['GET', '/users'], ['GET', '/companies'], ['GET', '/tenants'], ['GET', '/settings'],
+    ['GET', '/settings/tenant-credentials'], ['GET', '/backup'], ['DELETE', '/profile'], ['POST', '/profile'], ['GET', '/network'], ['GET', '/topology'], ['GET', '/analysis'],
+    ['GET', '/applications'], ['GET', '/device-profiles'], ['GET', '/feed-data'], ['GET', '/chirpstack/status'], ['POST', '/dashboard'], ['DELETE', '/preferences'], ['GET', '/'], ['GET', '/nodes/../gateways']]) must(role, m, p, false);
+}
+must('admin', 'DELETE', '/gateways/x', true); must('admin', 'GET', '/settings', true);
+>>>>>>> origin/main
 must('guest', 'GET', '/dashboard', false); must(undefined, 'GET', '/dashboard', false);
 
 // ---- the real server chain over HTTP: /api/auth + login check + permission check
@@ -92,7 +100,11 @@ const quiet = console.warn; console.warn = () => {};
     for (const p of ['/api/dashboard', '/api/nodes', '/api/latest', '/api/geo', '/api/preferences', '/api/profile']) assert.strictEqual((await call('GET', p, { cookie: mgr.session })).code, 200, `manager ${p}`);
     assert.strictEqual((await call('PUT', '/api/preferences', { cookie: mgr.session, body: { theme: 'x' } })).code, 200);
     assert.strictEqual((await call('PUT', '/api/profile', { cookie: mgr.session, body: {} })).code, 200, 'a manager may save their own profile');
+<<<<<<< HEAD
     for (const [m, p] of [['GET', '/api/gateways'], ['POST', '/api/nodes'], ['DELETE', '/api/nodes/x'], ['GET', '/api/managers'], ['GET', '/api/users'], ['GET', '/api/settings'], ['GET', '/api/digital-meters'],
+=======
+    for (const [m, p] of [['GET', '/api/gateways'], ['POST', '/api/nodes'], ['DELETE', '/api/nodes/x'], ['GET', '/api/managers'], ['GET', '/api/users'], ['GET', '/api/settings'],
+>>>>>>> origin/main
       ['GET', '/api/backup'], ['DELETE', '/api/profile'], ['POST', '/api/downlinks'], ['GET', '/api/nodes/0011223344556677']]) {
       const r = await call(m, p, { cookie: mgr.session }); assert.strictEqual(r.code, 403, `manager ${m} ${p}`); assert.match(r.body.error, /does not have access/);
     }

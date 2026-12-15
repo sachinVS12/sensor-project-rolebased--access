@@ -9,7 +9,10 @@ const ADMIN_PAGES = [
   "/admin/dashboard",
   "/admin/network",
   "/admin/companies",
+<<<<<<< HEAD
   "/admin/digital-meters",
+=======
+>>>>>>> origin/main
   "/admin/managers",
   "/admin/users",
   "/admin/topology",

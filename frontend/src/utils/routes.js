@@ -32,7 +32,10 @@ export const PAGE_PATHS = {
     dashboard: '/admin/dashboard',
     network: '/admin/network',
     company: '/admin/companies',
+<<<<<<< HEAD
     'digital-meters': '/admin/digital-meters',
+=======
+>>>>>>> origin/main
     manager: '/admin/managers',
     user: '/admin/users',
     topology: '/admin/topology',
@@ -53,7 +56,10 @@ export const PAGE_TITLES = {
     dashboard: 'Dashboard',
     network: 'Network',
     company: 'Companies',
+<<<<<<< HEAD
     'digital-meters': 'Digital Meters',
+=======
+>>>>>>> origin/main
     manager: 'Managers',
     user: 'Users',
     topology: 'Topology',

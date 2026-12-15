@@ -106,7 +106,10 @@ Every screen has its own address, so a reload, a bookmark or a link opens the sa
 | `/login`, `/forgot-password`, `/reset-password` | sign in, Forgot password, new password (from the e-mailed link) |
 | `/admin/dashboard` | Dashboard |
 | `/admin/companies` | Companies (company name + allocated network; add, edit, delete) |
+<<<<<<< HEAD
 | `/admin/digital-meters` | Digital Meters (meter name, meter ID, type, location, status; add, edit, delete; admin only) |
+=======
+>>>>>>> origin/main
 | `/admin/gateway` | Gateway |
 | `/admin/device-creation` | Device Creation |
 | `/admin/device-profile` | Device Profile |

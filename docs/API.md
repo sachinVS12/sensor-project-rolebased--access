@@ -151,6 +151,7 @@ The profile of the signed-in user (Settings > Admin Profile; "Profile" for a man
 | GET | `/profile` | | `{ fullName, email, addressLabel, address, photo }`; empty strings until the first save. `photo` is a `data:image/...;base64,...` URL or `""` |
 | PUT | `/profile` | `{ fullName, email, addressLabel, address, photo }` | the saved profile. `400` when the full name or email is missing, the email is not valid, a text is too long (name 100, label 100, address 300, email 254), or the photo is not a JPG / PNG / GIF data URL of at most 1 MB. Saving without `photo` removes the photo |
 
+<<<<<<< HEAD
 ## Digital Meters  `/api/digital-meters`
 
 Digital Meters page. **Admin only**: a manager / user session gets `403` (the route is not in `config/rolePermissions.js`). Table `digital_meters`.
@@ -165,6 +166,8 @@ Digital Meters page. **Admin only**: a manager / user session gets `403` (the ro
 
 Errors: 400 missing / too long / invalid value, 404 unknown meter, 409 `{ error, field }` where `field` is `meterName` or `meterId` (each is unique, ignoring upper / lower case).
 
+=======
+>>>>>>> origin/main
 ## Tenants and network  `/api/tenants`, `/api/network`
 
 Network page. All routes need the login session. They answer `400 { error }` while ChirpStack sync is off, `403 { error }` when ChirpStack refuses the key (listing, creating, editing and deleting tenants needs an **admin** API key, not a key of one tenant; ChirpStack answers "Unauthenticated" with an empty message for both a wrong key and a key that is not allowed, so the message names both), and `502 { error: "ChirpStack: ..." }` when ChirpStack cannot be reached or fails. `:id` is a ChirpStack UUID (`400` otherwise).

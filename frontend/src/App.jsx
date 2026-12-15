@@ -27,7 +27,10 @@ const NodeCreationPage = lazy(() => import('./pages/NodeCreationPage'));
 const DeviceProfilePage = lazy(() => import('./pages/DeviceProfilePage'));
 const NetworkPage = lazy(() => import('./pages/NetworkPage'));
 const CompanyPage = lazy(() => import('./pages/CompanyPage'));
+<<<<<<< HEAD
 const DigitalMetersPage = lazy(() => import('./pages/DigitalMetersPage'));
+=======
+>>>>>>> origin/main
 const ManagerPage = lazy(() => import('./pages/ManagerPage'));
 const UserPage = lazy(() => import('./pages/UserPage'));
 const ApplicationPage = lazy(() => import('./pages/ApplicationPage'));
@@ -55,7 +58,11 @@ export default function App({ user = null, onLogout }) {
     const [messageCount, setMessageCount] = useState(0);
     const [logs, setLogs] = useState([]);
     // The page comes from the address bar (utils/routes.js): /admin/dashboard, /admin/task, ... "/" opens the dashboard.
+<<<<<<< HEAD
     // Pages: 'dashboard', 'network', 'company', 'digital-meters', 'manager', 'user', 'topology', 'graph', 'tabular', 'node-creation', 'device-profile', 'application', 'gateway', 'location', 'downlink', 'task', 'analysis', 'settings', 'payload-view', 'tenant-form'
+=======
+    // Pages: 'dashboard', 'network', 'company', 'manager', 'user', 'topology', 'graph', 'tabular', 'node-creation', 'device-profile', 'application', 'gateway', 'location', 'downlink', 'task', 'analysis', 'settings', 'payload-view', 'tenant-form'
+>>>>>>> origin/main
     // Who is signed in: 'admin' (every page) or 'manager' / 'user' (Dashboard, Tabular View, Graph View, Settings under /manager/... or /user/...).
     const role = normalizeRole(user && user.role);
     const isAdmin = role === 'admin';
@@ -445,7 +452,10 @@ export default function App({ user = null, onLogout }) {
             {currentPage === 'dashboard' && <DashboardPage isCollapsed={contentCollapsed} />}
             {isAdmin && currentPage === 'network' && <NetworkPage isCollapsed={contentCollapsed} />}
             {isAdmin && currentPage === 'company' && <CompanyPage isCollapsed={contentCollapsed} />}
+<<<<<<< HEAD
             {isAdmin && currentPage === 'digital-meters' && <DigitalMetersPage isCollapsed={contentCollapsed} />}
+=======
+>>>>>>> origin/main
             {isAdmin && currentPage === 'manager' && <ManagerPage isCollapsed={contentCollapsed} />}
             {isAdmin && currentPage === 'user' && <UserPage isCollapsed={contentCollapsed} />}
             {isAdmin && currentPage === 'application' && <ApplicationPage isCollapsed={contentCollapsed} />}

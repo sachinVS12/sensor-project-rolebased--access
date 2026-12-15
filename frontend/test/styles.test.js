@@ -13,7 +13,11 @@ const RUNTIME = {
     'components/common/Modal.jsx': 1, 'components/common/ToastContainer.jsx': 2, 'components/common/ConfirmDialogHost.jsx': 1,
     'components/common/NotFoundPage.jsx': 1, 'components/layout/Sidebar.jsx': 1, 'components/payload/ChunkValuesGrid.jsx': 2,
     'components/charts/AccelAxesChart.jsx': 1, 'components/charts/PayloadSamplesChart.jsx': 1, 'components/charts/PayloadSamplesHistoryChart.jsx': 1,
+<<<<<<< HEAD
     'pages/DashboardPage.jsx': 1, 'pages/TaskPage.jsx': 1, 'pages/AnalysisPage.jsx': 4, 'pages/GatewayPage.jsx': 1, 'pages/CompanyPage.jsx': 1, 'pages/DigitalMetersPage.jsx': 1, 'pages/DeviceProfilePage.jsx': 1, 'pages/NodeCreationPage.jsx': 1, 'pages/SettingsPage.jsx': 1,
+=======
+    'pages/DashboardPage.jsx': 1, 'pages/TaskPage.jsx': 1, 'pages/AnalysisPage.jsx': 4, 'pages/GatewayPage.jsx': 1, 'pages/CompanyPage.jsx': 1, 'pages/DeviceProfilePage.jsx': 1, 'pages/NodeCreationPage.jsx': 1, 'pages/SettingsPage.jsx': 1,
+>>>>>>> origin/main
 };
 for (const f of walk(src).filter((f) => f.endsWith('.jsx'))) {
     const rel = path.relative(src, f).split(path.sep).join('/');
